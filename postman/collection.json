@@ -1,0 +1,76 @@
+{
+  "info": {
+    "name": "InsuredMine Assessment",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "Upload CSV/XLSX",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/upload",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": ""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Search policies",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/policies/search?username=Lura"
+      }
+    },
+    {
+      "name": "Aggregate by user",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/policies/aggregate?page=1&limit=10"
+      }
+    },
+    {
+      "name": "Schedule message",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/messages",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"message\": \"Hello\", \"day\": \"2027-01-02\", \"time\": \"18:30\"}"
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "List scheduled messages",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/messages"
+      }
+    }
+  ]
+}
