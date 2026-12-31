@@ -39,4 +39,3 @@ plus `scheduledmessages` (waiting queue) and `messages` (inserted at the schedul
 - A user is identified by email + first name, because emails repeat in the sample sheet.
 - `day` is a date (`YYYY-MM-DD`), `time` is 24-hour, timezone is IST (`TIMEZONE_OFFSET`).
 - APIs have no authentication, as it was not part of the task.
-# insuredmine-assessment

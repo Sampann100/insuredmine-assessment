@@ -1,8 +1,11 @@
+const fs = require('fs/promises');
 const path = require('path');
 const multer = require('multer');
 
+const uploadDir = path.join(__dirname, '../../uploads');
+
 const upload = multer({
-  dest: path.join(__dirname, '../../uploads'),
+  dest: uploadDir,
   limits: { fileSize: 10 * 1024 * 1024, files: 1 },
   fileFilter: (req, file, cb) => {
     const extension = path.extname(file.originalname).toLowerCase();
@@ -19,3 +22,9 @@ module.exports = (req, res, next) =>
     if (err) err.status = err.status || 400;
     next(err);
   });
+
+// Removes files left behind if the process stopped during an upload.
+module.exports.clearUploads = async () => {
+  const names = await fs.readdir(uploadDir);
+  await Promise.all(names.map((name) => fs.rm(path.join(uploadDir, name), { force: true })));
+};

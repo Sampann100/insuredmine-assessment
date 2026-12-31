@@ -4,9 +4,11 @@ const { connectDB, disconnectDB } = require('./config/db');
 const { startScheduler } = require('./schedulers/messageScheduler');
 const { startCpuMonitor } = require('./monitors/cpuMonitor');
 const { waitForImport } = require('./services/importRunner');
+const { clearUploads } = require('./middlewares/upload');
 
 async function start() {
   await connectDB();
+  await clearUploads(); // before listen, so no new upload can be affected
   const server = app.listen(env.port, () =>
     console.log(`Server running on port ${env.port} (pid ${process.pid})`)
   );
