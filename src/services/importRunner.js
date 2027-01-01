@@ -14,7 +14,7 @@ function runImport(filePath, extension) {
     worker.on('exit', (code) => {
       if (outcome?.summary) return resolve(outcome.summary);
       const error = new Error(outcome?.error || `Import worker stopped with code ${code}`);
-      error.status = 422;
+      error.status = outcome?.status || 500;
       reject(error);
     });
   }).finally(() => { current = null; });

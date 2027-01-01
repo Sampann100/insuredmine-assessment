@@ -52,7 +52,9 @@ async function saveNames(Model, field, names) {
 async function importRows(allRows) {
   const rows = allRows.filter((row) => REQUIRED.every((column) => row[column]));
   if (!rows.length) {
-    throw new Error(`No valid rows found. Required columns: ${REQUIRED.join(', ')}`);
+    const error = new Error(`No valid rows found. Required columns: ${REQUIRED.join(', ')}`);
+    error.status = 422;
+    throw error;
   }
 
   // Make sure unique indexes exist before inserting.
