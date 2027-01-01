@@ -25,6 +25,7 @@ module.exports = (req, res, next) =>
 
 // Removes files left behind if the process stopped during an upload.
 module.exports.clearUploads = async () => {
+  await fs.mkdir(uploadDir, { recursive: true });
   const names = await fs.readdir(uploadDir);
   await Promise.all(names.map((name) => fs.rm(path.join(uploadDir, name), { force: true })));
 };
